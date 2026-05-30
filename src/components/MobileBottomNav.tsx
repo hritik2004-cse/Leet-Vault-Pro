@@ -5,17 +5,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { LayoutDashboard, Code2, CalendarRange, Building2, User } from "lucide-react";
-
-const tabs = [
-  { label: "Home", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Problems", href: "/problems", icon: Code2 },
-  { label: "Revise", href: "/revision", icon: CalendarRange },
-  { label: "Interviews", href: "/interviews", icon: Building2 },
-  { label: "Portfolio", href: "/portfolio", icon: User },
-];
+import { useVaultStore } from "@/store/useVaultStore";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const user = useVaultStore((state) => state.user);
+  const portfolioHref = user ? `/portfolio/${user.username || user.id}` : "/dashboard";
+
+  const tabs = [
+    { label: "Home", href: "/dashboard", icon: LayoutDashboard },
+    { label: "Problems", href: "/problems", icon: Code2 },
+    { label: "Revise", href: "/revision", icon: CalendarRange },
+    { label: "Interviews", href: "/interviews", icon: Building2 },
+    { label: "Portfolio", href: portfolioHref, icon: User },
+  ];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden border-t border-white/5 safe-area-pb"
@@ -27,7 +30,7 @@ export function MobileBottomNav() {
           const isActive = pathname === tab.href || pathname.startsWith(tab.href + "/");
 
           return (
-            <Link key={tab.href} href={tab.href} className="flex-1 flex flex-col items-center gap-1 py-1.5 relative">
+            <Link key={tab.label} href={tab.href} className="flex-1 flex flex-col items-center gap-1 py-1.5 relative">
               <div className="relative">
                 <Icon className={`w-5 h-5 transition-colors ${isActive ? "text-indigo-400" : "text-slate-500"}`} />
                 {isActive && (

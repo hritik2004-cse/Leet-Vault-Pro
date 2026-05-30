@@ -66,7 +66,6 @@ export default function LoginPage() {
       toast.success("Successfully logged in!");
       router.push("/dashboard");
     } catch (err: any) {
-      console.error(err);
       toast.error(err.message || "Invalid email or password credentials.");
     } finally {
       setIsLoading(false);
@@ -92,7 +91,6 @@ export default function LoginPage() {
       toast.success(`Successfully authenticated via ${providerName.toUpperCase()}!`);
       router.push("/dashboard");
     } catch (err: any) {
-      console.error(err);
       toast.error(err.message || `Authentication via ${providerName} failed.`);
     } finally {
       setIsLoading(false);

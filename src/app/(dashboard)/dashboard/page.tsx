@@ -498,7 +498,7 @@ export default function DashboardPage() {
           <div className="mt-5 pt-4 border-t border-white/5">
             <p className="text-xs font-bold text-slate-400 mb-3">Weekly Solves</p>
             <div className="h-28">
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart data={last7Days}>
                   <XAxis dataKey="day" stroke="#475569" fontSize={10} tickLine={false} axisLine={false} />
                   <YAxis stroke="#475569" fontSize={10} tickLine={false} axisLine={false} allowDecimals={false} width={20} />
